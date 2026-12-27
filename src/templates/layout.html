@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESCRIPTION}}" />
+  <meta name="robots" content="{{ROBOTS_META}}" />
+  <link rel="canonical" href="{{CANONICAL_URL}}" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:site_name" content="{{BUSINESS_FULL_NAME}}" />
+  <meta property="og:title" content="{{SEO_TITLE}}" />
+  <meta property="og:description" content="{{SEO_DESCRIPTION}}" />
+  <meta property="og:url" content="{{CANONICAL_URL}}" />
+  <meta property="og:image" content="{{OG_IMAGE_URL}}" />
+  <meta property="og:image:alt" content="{{BUSINESS_FULL_NAME}}" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{SEO_TITLE}}" />
+  <meta name="twitter:description" content="{{SEO_DESCRIPTION}}" />
+  <meta name="twitter:image" content="{{OG_IMAGE_URL}}" />
+
+  <link rel="icon" href="{{LOGO_URL}}" type="image/webp" />
+  <link rel="preload" as="image" href="{{HERO_BG_URL}}" fetchpriority="high" />
+
+  <!-- تحميل خط Cairo بدون حظر الرسم الأول -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+  </noscript>
+
+  <style>{{INLINE_CSS}}</style>
+  {{SCHEMA_JSON_LD}}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="{{BUSINESS_SHORT_NAME}} - الصفحة الرئيسية">
+        <img src="{{LOGO_URL}}" alt="شعار {{BUSINESS_FULL_NAME}}" width="40" height="40" class="brand-logo" decoding="async" />
+        <span class="brand-text">
+          <span class="brand-name">{{BUSINESS_SHORT_NAME}}</span>
+          <span class="brand-sub">{{CITY}} - معاينة مجانية وضمان تنفيذ</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        {{DESKTOP_NAV_LINKS}}
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:{{CLIENT_PHONE}}" class="header-call-btn" aria-label="اتصال مباشر على {{CLIENT_PHONE_DISPLAY}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          <span>{{CLIENT_PHONE_DISPLAY}}</span>
+        </a>
+        <button type="button" class="menu-toggle-btn" id="menuOpenBtn" aria-label="فتح القائمة" aria-controls="mobileDrawer" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="قائمة الجوال" aria-hidden="true">
+    <div>
+      <div class="drawer-head">
+        <span class="drawer-title">{{BUSINESS_SHORT_NAME}}</span>
+        <button type="button" class="drawer-close-btn" id="menuCloseBtn" aria-label="إغلاق القائمة">&times;</button>
+      </div>
+      <ul class="drawer-links">
+        {{MOBILE_NAV_LINKS}}
+      </ul>
+    </div>
+    <div class="drawer-cta-group">
+      <a href="tel:{{CLIENT_PHONE}}" class="btn btn-primary">اتصال مباشر: {{CLIENT_PHONE_DISPLAY}}</a>
+      <a href="{{CLIENT_WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">تواصل واتساب الآن</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    {{PAGE_CONTENT}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>{{BUSINESS_FULL_NAME}}</h3>
+          <p>{{BUSINESS_DESCRIPTION_SHORT}}</p>
+          <p>التغطية: {{TARGET_DISTRICTS_SUMMARY}}</p>
+        </div>
+        <div class="footer-col">
+          <h3>خدماتنا في {{CITY}}</h3>
+          <ul class="footer-links">
+            {{FOOTER_SERVICE_LINKS}}
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>روابط الموقع</h3>
+          <ul class="footer-links">
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/gallery/">معرض الأعمال</a></li>
+            <li><a href="/about/">من نحن ومميزاتنا</a></li>
+            <li><a href="/faq/">الأسئلة الشائعة</a></li>
+            <li><a href="/contact/">اتصل بنا والمعاينة المجانية</a></li>
+            <li><a href="/privacy-policy/">سياسة الخصوصية</a></li>
+            <li><a href="/terms/">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>تواصل مباشر</h3>
+          <p>هاتف: <a href="tel:{{CLIENT_PHONE}}"><strong>{{CLIENT_PHONE_DISPLAY}}</strong></a></p>
+          <p>واتساب: <a href="{{CLIENT_WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer"><strong>تواصل مباشر عبر واتساب</strong></a></p>
+          <p>الضمان: {{WARRANTY_TEXT}}</p>
+          <p>المعاينة: مجانية في جميع أحياء {{CITY}}</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>جميع الحقوق محفوظة &copy; {{CURRENT_YEAR}} {{BUSINESS_FULL_NAME}}</p>
+        <a href="{{DEV_WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" data-no-track="true" class="dev-signature-link">
+          <span class="dev-signature-text">{{DEV_SIGNATURE_TEXT}}</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- أزرار التواصل العائمة يمين الشاشة (أيقونات فقط) -->
+  <div class="floating-contacts" aria-label="أزرار التواصل السريع">
+    <a href="{{CLIENT_WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="float-circle-btn float-wa" aria-label="تواصل عبر واتساب">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.16L2 22l4.98-1.52A9.94 9.94 0 1 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.96 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.69-.15.28.1 1.78.84 2.08.99.3.15.5.23.58.35.08.13.08.73-.16 1.41z"/></svg>
+    </a>
+    <a href="tel:{{CLIENT_PHONE}}" class="float-circle-btn float-call" aria-label="اتصال هاتفي مباشر">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+    </a>
+  </div>
+
+  <!-- زر الصعود للأعلى يسار الشاشة -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="الصعود إلى أعلى الصفحة">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- عارض الصور المكبرة -->
+  <div class="lightbox-modal" id="imageLightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق المعاينة">&times;</button>
+      <img src="" alt="" id="lightboxImage" class="lightbox-img" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>window.__TRACKING_CONFIG__ = {{TRACKING_CONFIG_JSON}};</script>
+  <script src="/assets/js/tracking.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
